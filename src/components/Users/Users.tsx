@@ -1,12 +1,22 @@
 import UserItem from "./UserItem.tsx";
+import type {User} from "../../interfaces.ts";
 
-const UserList = () => {
+interface Props {
+    users: User[];
+}
+
+const Users = ({users}: Props) => {
     return (
         <div>
-            <UserItem/>
-
+            <h3 className="mb-3">Users</h3>
+            {users.map((user) => (
+                <UserItem
+                    key={user.email}
+                    user={user}
+                />
+            ))}
         </div>
     );
 };
 
-export default UserList;
+export default Users;
